@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""One Line of Earned Pride.
+"""Earned Pride — one quiet line about a mother who taught herself to read.
 
-Entry for make.fun bounty u-mang-one-line-of-earned-pride-a0138557:
-write one line, 1 to 240 characters, giving the judge a quiet, earned
-moment of pride for someone in a scene.
+This is the entry for the make.fun "One Line of Earned Pride" bounty:
+a single line, 1 to 240 characters, about pride that was earned slowly
+rather than announced. The line follows a mother who learned to read at
+sixty-two, one page a night after her shift, and who last week read her
+granddaughter to sleep without stopping once.
 
-The program writes the line to /output/entry.txt using the Python
-standard library alone: no network, no third-party packages, no
-randomness, no timestamps. Both runs write byte-identical output.
+main.py does one small job: it checks the line fits the length rule and
+writes it to entry.txt in the output directory, using only the Python
+standard library — no network, no extra packages, no randomness, no
+timestamps — so running it twice produces byte-identical output.
 """
 
 import os
@@ -23,6 +26,8 @@ def build():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Summary log: the line's length is the one number that matters here.
+    print("wrote %s (%d characters)" % (path, len(LINE)))
     return path
 
 
